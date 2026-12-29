@@ -38,24 +38,4 @@ module "eks" {
   node_groups     = var.node_groups
 }
 
-resource "aws_s3_bucket" "prad_bucket" {
-    bucket = "prad-terraform-eks-state-s3-bucket"
-    lifecycle {
-      prevent_destroy = false
-    }
-  }
-
-resource "aws_dynamodb_table" "basic-dynamodb-table" {
-  name           = "test_dynamo_db_prad_123"
-  billing_mode   = "PAY_PER_REQUEST"
-  hash_key       = "LockID"
-
-  attribute {
-    name = "LockID"
-    type = "S"
-  }
-
- 
-}
-
 
